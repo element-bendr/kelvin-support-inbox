@@ -1,3 +1,10 @@
 __pycache__/
 *.py[cod]
 .icm-local/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
