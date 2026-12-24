@@ -1,0 +1,9 @@
+{
+ "safety":["burning","smoke","smoking","spark","sparks","sparking","shock","shocked","fire"],
+ "complaint":["third visit","repeat repair","leaking again","consumer forum","legal","lawsuit","rude","cash","misconduct"],
+ "action":["cancel","cancellation","reschedule","postpone"],
+ "status":["status","any update","where is my technician","when will","when is","service date","confirm the date","is it confirmed","is scheduled","kab aayega","kab hoga","visit time","visit date"],
+ "service":["refund","money back","documents","warranty","installation","install"],
+ "sales":["payment reminder","arrange payment","overdue","partnership","platform","book a demo","sales","% off","ticket volume"],
+ "hinglish":["kab","bhaiya","batao","mera"]
+}

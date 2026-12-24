@@ -1,77 +1,50 @@
 # Current Handoff
 
 ## Goal
-
-<replace-with-current-goal>
+Document the Kelvin offline sorter and its verification.
 
 ## Phase
-
-BOOTSTRAP
+Review
 
 ## Execution mode
-
-<replace-with-read-only-audit | implementation | certification | research>
+implementation
 
 ## Authority / location
-
-- repository: <replace-with-owner/repository>
-- canonical branch: main
-- working branch/worktree: <replace-with-current-branch-or-none>
-- active workflow/stage: <replace-with-path-or-none>
-- template source: <replace-with-template-commit-or-version>
+- repository: element-bendr/kelvin-support-inbox
+- default branch: main
+- working branch/worktree: delivery/inbox
+- active workflow/stage: none
+- template source: 2.4.0
 
 ## Last completed action
-
-Repository created from the canonical ICM template.
+Imported the existing offline project and documented the filter checks.
 
 ## Current state
-
-Project-specific context has not yet been finalized.
+Local review only. See FILTERS.md for results.
 
 ## Material changes
-
-- <what changed since the previous handoff, or none>
+Added runnable files and the invented fixture.
 
 ## Canonical decisions
-
-- GitHub repository state is authoritative.
-- <project-specific decision>
+No automated sending. Human reviewers verify ownership and current ticket state.
 
 ## Do not reopen without new evidence
-
-- <closed decision, or none>
+No live integrations.
 
 ## Validation evidence
-
-- bootstrap validation: PENDING
-- validated commit: <commit SHA or not yet certified>
-- relevant checks: <none yet>
+Five Node tests passed. Firefox checks are documented separately.
 
 ## Protected state
-
-- main / production baseline: UNCHANGED
-- secrets/credentials: UNCHANGED
-- frozen/certified assets: UNCHANGED
-- <project-specific protected state>
+Keep customer information out of fixtures.
 
 ## Stale / uncertain state
-
-- <known stale assumption, uncertainty, or none>
+Priority order awaits client review.
 
 ## Blockers
-
-- Replace template placeholders and define the first project contract.
+None for local evaluation.
 
 ## Next atomic action
-
-Customize `CONTEXT.md` and this `HANDOFF.md`, then run `python3 scripts/bootstrap_check.py`.
+Review the proposed order with operations.
 
 ## Minimum resume context
-
-Read only:
-
-1. `AGENTS.md`
-2. `CONTEXT.md`
-3. `HANDOFF.md`
-4. <active workflow CONTEXT.md if one exists>
-5. <explicitly required references only>
+Read AGENTS.md, CONTEXT.md, HANDOFF.md and FILTERS.md.

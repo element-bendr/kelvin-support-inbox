@@ -1,0 +1,821 @@
+[
+  {
+    "id": "m11",
+    "received": "2026-12-11T10:59:00+05:30",
+    "subject": "Burning smell from the microwave",
+    "body": "The microwave started smelling of burning plastic while heating milk and the display went off. I have unplugged it. Is it safe to use? Do I need a technician? Model KMW-25, bought in October.",
+    "refs": [],
+    "pile": 1,
+    "winning": "Safety",
+    "triggerWords": [
+      "burning"
+    ],
+    "matches": [
+      {
+        "pile": 1,
+        "words": [
+          "burning"
+        ]
+      }
+    ],
+    "hits": {
+      "safety": [
+        "burning"
+      ]
+    },
+    "draft": null
+  },
+  {
+    "id": "m01",
+    "received": "2026-12-11T08:02:00+05:30",
+    "subject": "Where is my technician?",
+    "body": "My AC service was booked for today between 10 and 1. Nobody has called. Ticket SR-40112. Please tell me when he will come.",
+    "ticket": "SR-40112",
+    "refs": [
+      "SR-40112"
+    ],
+    "pile": 2,
+    "winning": "Visit due today",
+    "triggerWords": [
+      "SR-40112",
+      "2026-12-11"
+    ],
+    "matches": [
+      {
+        "pile": 2,
+        "words": [
+          "SR-40112",
+          "2026-12-11"
+        ]
+      },
+      {
+        "pile": 6,
+        "words": [
+          "where is my technician"
+        ]
+      }
+    ],
+    "hits": {
+      "status": [
+        "where is my technician"
+      ]
+    },
+    "draft": null
+  },
+  {
+    "id": "m07",
+    "received": "2026-12-11T09:41:00+05:30",
+    "subject": "Re: Where is my technician?",
+    "body": "Following up on my earlier mail. Still nobody. SR-40112. It is 9:40 now.",
+    "ticket": "SR-40112",
+    "refs": [
+      "SR-40112"
+    ],
+    "pile": 2,
+    "winning": "Visit due today",
+    "triggerWords": [
+      "SR-40112",
+      "2026-12-11"
+    ],
+    "matches": [
+      {
+        "pile": 2,
+        "words": [
+          "SR-40112",
+          "2026-12-11"
+        ]
+      },
+      {
+        "pile": 6,
+        "words": [
+          "where is my technician"
+        ]
+      }
+    ],
+    "hits": {
+      "status": [
+        "where is my technician"
+      ]
+    },
+    "draft": null
+  },
+  {
+    "id": "m15",
+    "received": "2026-12-11T12:22:00+05:30",
+    "subject": "Re: Re: Where is my technician?",
+    "body": "Third mail. SR-40112. I took the day off for this. Very disappointed.",
+    "ticket": "SR-40112",
+    "refs": [
+      "SR-40112"
+    ],
+    "pile": 2,
+    "winning": "Visit due today",
+    "triggerWords": [
+      "SR-40112",
+      "2026-12-11"
+    ],
+    "matches": [
+      {
+        "pile": 2,
+        "words": [
+          "SR-40112",
+          "2026-12-11"
+        ]
+      },
+      {
+        "pile": 6,
+        "words": [
+          "where is my technician"
+        ]
+      }
+    ],
+    "hits": {
+      "status": [
+        "where is my technician"
+      ]
+    },
+    "draft": null
+  },
+  {
+    "id": "m03",
+    "received": "2026-12-11T08:31:00+05:30",
+    "subject": "washing machine leaking AGAIN",
+    "body": "This is the third visit. Third. The technician replaced the same pipe twice and it is leaking again. If this is not fixed this week I am going to the consumer forum. SR-39877. Call me on [masked].",
+    "ticket": "SR-39877",
+    "refs": [
+      "SR-39877"
+    ],
+    "pile": 3,
+    "winning": "Serious complaint",
+    "triggerWords": [
+      "third visit",
+      "leaking again",
+      "consumer forum"
+    ],
+    "matches": [
+      {
+        "pile": 3,
+        "words": [
+          "third visit",
+          "leaking again",
+          "consumer forum"
+        ]
+      }
+    ],
+    "hits": {
+      "complaint": [
+        "third visit",
+        "leaking again",
+        "consumer forum"
+      ]
+    },
+    "draft": null
+  },
+  {
+    "id": "m20",
+    "received": "2026-12-11T14:25:00+05:30",
+    "subject": "Wrong technician behaviour",
+    "body": "The technician who came yesterday for SR-40093 was rude to my mother and asked for ₹500 extra in cash 'for parts'. Is this your policy?",
+    "ticket": "SR-40093",
+    "refs": [
+      "SR-40093"
+    ],
+    "pile": 3,
+    "winning": "Serious complaint",
+    "triggerWords": [
+      "rude",
+      "cash"
+    ],
+    "matches": [
+      {
+        "pile": 3,
+        "words": [
+          "rude",
+          "cash"
+        ]
+      }
+    ],
+    "hits": {
+      "complaint": [
+        "rude",
+        "cash"
+      ]
+    },
+    "draft": null
+  },
+  {
+    "id": "m13",
+    "received": "2026-12-11T11:40:00+05:30",
+    "subject": "Cancel my service request",
+    "body": "Please cancel SR-40126, I got it fixed locally.",
+    "ticket": "SR-40126",
+    "refs": [
+      "SR-40126"
+    ],
+    "pile": 4,
+    "winning": "Act before a visit",
+    "triggerWords": [
+      "cancel"
+    ],
+    "matches": [
+      {
+        "pile": 4,
+        "words": [
+          "cancel"
+        ]
+      }
+    ],
+    "hits": {
+      "action": [
+        "cancel"
+      ]
+    },
+    "draft": null
+  },
+  {
+    "id": "m05",
+    "received": "2026-12-11T09:05:00+05:30",
+    "subject": "Status of my service request",
+    "body": "Hi, could you share the status of SR-40087? Thanks.",
+    "ticket": "SR-40087",
+    "refs": [
+      "SR-40087"
+    ],
+    "pile": 6,
+    "winning": "Visit status",
+    "triggerWords": [
+      "status"
+    ],
+    "matches": [
+      {
+        "pile": 6,
+        "words": [
+          "status"
+        ]
+      }
+    ],
+    "hits": {
+      "status": [
+        "status"
+      ]
+    },
+    "draft": {
+      "body": "Hello! Our records as of 7:00 am, 11 December show that your visit is scheduled for 12 December, 14:00-17:00.",
+      "followUp": false,
+      "checks": [
+        "Confirm the sender owns this ticket",
+        "Check the ticket hasn't changed"
+      ]
+    }
+  },
+  {
+    "id": "m12",
+    "received": "2026-12-11T11:14:00+05:30",
+    "subject": "Service request status",
+    "body": "Can you tell me when SR-40099 is scheduled? I need to take leave from work.",
+    "ticket": "SR-40099",
+    "refs": [
+      "SR-40099"
+    ],
+    "pile": 6,
+    "winning": "Visit status",
+    "triggerWords": [
+      "status",
+      "is scheduled"
+    ],
+    "matches": [
+      {
+        "pile": 6,
+        "words": [
+          "status",
+          "is scheduled"
+        ]
+      }
+    ],
+    "hits": {
+      "status": [
+        "status",
+        "is scheduled"
+      ]
+    },
+    "draft": {
+      "body": "Hello! Our records as of 7:00 am, 11 December show that your visit is scheduled for 12 December, 10:00-13:00.",
+      "followUp": false,
+      "checks": [
+        "Confirm the sender owns this ticket",
+        "Check the ticket hasn't changed"
+      ]
+    }
+  },
+  {
+    "id": "m22",
+    "received": "2026-12-11T15:30:00+05:30",
+    "subject": "Status please",
+    "body": "SR-40099 again. Is it tomorrow or not?",
+    "ticket": "SR-40099",
+    "refs": [
+      "SR-40099"
+    ],
+    "pile": 6,
+    "winning": "Visit status",
+    "triggerWords": [
+      "status"
+    ],
+    "matches": [
+      {
+        "pile": 6,
+        "words": [
+          "status"
+        ]
+      }
+    ],
+    "hits": {
+      "status": [
+        "status"
+      ]
+    },
+    "draft": {
+      "body": "Hello! Our records as of 7:00 am, 11 December show that your visit is scheduled for 12 December, 10:00-13:00.",
+      "followUp": false,
+      "checks": [
+        "Confirm the sender owns this ticket",
+        "Check the ticket hasn't changed"
+      ]
+    }
+  },
+  {
+    "id": "m17",
+    "received": "2026-12-11T13:10:00+05:30",
+    "subject": "Technician visit",
+    "body": "My service SR-40144 - is it confirmed for tomorrow?",
+    "ticket": "SR-40144",
+    "refs": [
+      "SR-40144"
+    ],
+    "pile": 6,
+    "winning": "Visit status",
+    "triggerWords": [
+      "is it confirmed"
+    ],
+    "matches": [
+      {
+        "pile": 6,
+        "words": [
+          "is it confirmed"
+        ]
+      }
+    ],
+    "hits": {
+      "status": [
+        "is it confirmed"
+      ]
+    },
+    "draft": {
+      "body": "Hello! Our records as of 7:00 am, 11 December show that your visit is scheduled for 12 December, 14:00-17:00.",
+      "followUp": false,
+      "checks": [
+        "Confirm the sender owns this ticket",
+        "Check the ticket hasn't changed"
+      ]
+    }
+  },
+  {
+    "id": "m19",
+    "received": "2026-12-11T14:02:00+05:30",
+    "subject": "Status",
+    "body": "Hi, SR-40118, any update?",
+    "ticket": "SR-40118",
+    "refs": [
+      "SR-40118"
+    ],
+    "pile": 6,
+    "winning": "Visit status",
+    "triggerWords": [
+      "status",
+      "any update"
+    ],
+    "matches": [
+      {
+        "pile": 6,
+        "words": [
+          "status",
+          "any update"
+        ]
+      }
+    ],
+    "hits": {
+      "status": [
+        "status",
+        "any update"
+      ]
+    },
+    "draft": {
+      "body": "Hello! Our records as of 7:00 am, 11 December show that your visit is scheduled for 13 December, 10:00-13:00.",
+      "followUp": false,
+      "checks": [
+        "Confirm the sender owns this ticket",
+        "Check the ticket hasn't changed"
+      ]
+    }
+  },
+  {
+    "id": "m24",
+    "received": "2026-12-11T16:40:00+05:30",
+    "subject": "service request",
+    "body": "sr 40133 kab hoga please batao",
+    "ticket": "SR-40133",
+    "refs": [
+      "SR-40133"
+    ],
+    "pile": 6,
+    "winning": "Visit status",
+    "triggerWords": [
+      "kab hoga"
+    ],
+    "matches": [
+      {
+        "pile": 6,
+        "words": [
+          "kab hoga"
+        ]
+      }
+    ],
+    "hits": {
+      "status": [
+        "kab hoga"
+      ],
+      "hinglish": [
+        "kab",
+        "batao"
+      ]
+    },
+    "draft": {
+      "body": "Namaste! 7:00 am, 11 December ke records ke hisaab se, aapka visit 14 December, 14:00-17:00 ke liye scheduled hai.",
+      "followUp": false,
+      "checks": [
+        "Confirm the sender owns this ticket",
+        "Check the ticket hasn't changed"
+      ]
+    }
+  },
+  {
+    "id": "m09",
+    "received": "2026-12-11T10:18:00+05:30",
+    "subject": "When will my service happen",
+    "body": "Ticket SR-40155. Please confirm the date.",
+    "ticket": "SR-40155",
+    "refs": [
+      "SR-40155"
+    ],
+    "pile": 6,
+    "winning": "Visit status",
+    "triggerWords": [
+      "when will",
+      "confirm the date"
+    ],
+    "matches": [
+      {
+        "pile": 6,
+        "words": [
+          "when will",
+          "confirm the date"
+        ]
+      }
+    ],
+    "hits": {
+      "status": [
+        "when will",
+        "confirm the date"
+      ]
+    },
+    "draft": {
+      "body": "Hello! Our records as of 7:00 am, 11 December show that your visit is scheduled for 15 December, 10:00-13:00.",
+      "followUp": false,
+      "checks": [
+        "Confirm the sender owns this ticket",
+        "Check the ticket hasn't changed"
+      ]
+    }
+  },
+  {
+    "id": "m04",
+    "received": "2026-12-11T08:47:00+05:30",
+    "subject": "technician kab aayega",
+    "body": "Bhaiya mera fridge repair ka ticket SR-40130 hai, technician kab aayega? Kal se wait kar rahe hain.",
+    "ticket": "SR-40130",
+    "refs": [
+      "SR-40130"
+    ],
+    "pile": 6,
+    "winning": "Visit status",
+    "triggerWords": [
+      "kab aayega"
+    ],
+    "matches": [
+      {
+        "pile": 6,
+        "words": [
+          "kab aayega"
+        ]
+      }
+    ],
+    "hits": {
+      "status": [
+        "kab aayega"
+      ],
+      "hinglish": [
+        "kab",
+        "bhaiya",
+        "mera"
+      ]
+    },
+    "draft": {
+      "body": "Namaste! 7:00 am, 11 December ke records ke hisaab se, abhi technician assign nahi hua hai. Visit ki date abhi confirm nahi hai.",
+      "followUp": true,
+      "checks": [
+        "Confirm the sender owns this ticket",
+        "Check the ticket hasn't changed"
+      ]
+    }
+  },
+  {
+    "id": "m10",
+    "received": "2026-12-11T10:33:00+05:30",
+    "subject": "Status",
+    "body": "SR-40102 status please",
+    "ticket": "SR-40102",
+    "refs": [
+      "SR-40102"
+    ],
+    "pile": 6,
+    "winning": "Visit status",
+    "triggerWords": [
+      "status"
+    ],
+    "matches": [
+      {
+        "pile": 6,
+        "words": [
+          "status"
+        ]
+      }
+    ],
+    "hits": {
+      "status": [
+        "status"
+      ]
+    },
+    "draft": {
+      "body": "Hello! Our records as of 7:00 am, 11 December show that a part is still pending. There is no confirmed visit date yet.",
+      "followUp": true,
+      "checks": [
+        "Confirm the sender owns this ticket",
+        "Check the ticket hasn't changed"
+      ]
+    }
+  },
+  {
+    "id": "m14",
+    "received": "2026-12-11T12:05:00+05:30",
+    "subject": "Status update needed",
+    "body": "SR-4011 status please, booked on Monday.",
+    "ticket": "SR-4011",
+    "refs": [
+      "SR-4011"
+    ],
+    "pile": 6,
+    "winning": "Visit status",
+    "triggerWords": [
+      "status"
+    ],
+    "matches": [
+      {
+        "pile": 6,
+        "words": [
+          "status"
+        ]
+      }
+    ],
+    "hits": {
+      "status": [
+        "status"
+      ]
+    },
+    "draft": null,
+    "reason": "look up ticket"
+  },
+  {
+    "id": "m21",
+    "received": "2026-12-11T15:01:00+05:30",
+    "subject": "Service date?",
+    "body": "Ticket SR-40160, when is the visit?",
+    "ticket": "SR-40160",
+    "refs": [
+      "SR-40160"
+    ],
+    "pile": 6,
+    "winning": "Visit status",
+    "triggerWords": [
+      "when is",
+      "service date"
+    ],
+    "matches": [
+      {
+        "pile": 6,
+        "words": [
+          "when is",
+          "service date"
+        ]
+      }
+    ],
+    "hits": {
+      "status": [
+        "when is",
+        "service date"
+      ]
+    },
+    "draft": null,
+    "reason": "look up ticket"
+  },
+  {
+    "id": "m02",
+    "received": "2026-12-11T08:15:00+05:30",
+    "subject": "Refund",
+    "body": "I returned the mixer grinder on 2 December, courier picked it up. Still no refund. Order KH-77821.",
+    "refs": [],
+    "pile": 7,
+    "winning": "Refunds, documents, installation",
+    "triggerWords": [
+      "refund"
+    ],
+    "matches": [
+      {
+        "pile": 7,
+        "words": [
+          "refund"
+        ]
+      }
+    ],
+    "hits": {
+      "service": [
+        "refund"
+      ]
+    },
+    "draft": null
+  },
+  {
+    "id": "m08",
+    "received": "2026-12-11T10:02:00+05:30",
+    "subject": "Warranty claim documents",
+    "body": "Attaching my Aadhaar for the warranty claim as your technician asked. Aadhaar no [masked]. Ticket SR-40141. Invoice also attached.",
+    "ticket": "SR-40141",
+    "refs": [
+      "SR-40141"
+    ],
+    "pile": 7,
+    "winning": "Refunds, documents, installation",
+    "triggerWords": [
+      "documents",
+      "warranty"
+    ],
+    "matches": [
+      {
+        "pile": 7,
+        "words": [
+          "documents",
+          "warranty"
+        ]
+      }
+    ],
+    "hits": {
+      "service": [
+        "documents",
+        "warranty"
+      ]
+    },
+    "draft": null
+  },
+  {
+    "id": "m18",
+    "received": "2026-12-11T13:36:00+05:30",
+    "subject": "Refund status KH-77960",
+    "body": "Returned the air fryer last week. When will I get my money back?",
+    "refs": [],
+    "pile": 7,
+    "winning": "Refunds, documents, installation",
+    "triggerWords": [
+      "refund",
+      "money back"
+    ],
+    "matches": [
+      {
+        "pile": 7,
+        "words": [
+          "refund",
+          "money back"
+        ]
+      }
+    ],
+    "hits": {
+      "status": [
+        "status",
+        "when will"
+      ],
+      "service": [
+        "refund",
+        "money back"
+      ]
+    },
+    "draft": null
+  },
+  {
+    "id": "m23",
+    "received": "2026-12-11T16:12:00+05:30",
+    "subject": "Geyser installation",
+    "body": "I want to book installation for a new geyser I bought from Amazon. How do I do that?",
+    "refs": [],
+    "pile": 7,
+    "winning": "Refunds, documents, installation",
+    "triggerWords": [
+      "installation"
+    ],
+    "matches": [
+      {
+        "pile": 7,
+        "words": [
+          "installation"
+        ]
+      }
+    ],
+    "hits": {
+      "service": [
+        "installation"
+      ]
+    },
+    "draft": null
+  },
+  {
+    "id": "m06",
+    "received": "2026-12-11T09:20:00+05:30",
+    "subject": "Invoice 2291 – payment reminder",
+    "body": "Dear team, this is a reminder that invoice 2291 for compressor spares (Lot 14) is overdue by 21 days. Kindly arrange payment. Regards, Accounts, Sharma Cooling Components Pvt Ltd.",
+    "refs": [],
+    "pile": 8,
+    "winning": "Vendors and sales",
+    "triggerWords": [
+      "payment reminder",
+      "arrange payment",
+      "overdue"
+    ],
+    "matches": [
+      {
+        "pile": 8,
+        "words": [
+          "payment reminder",
+          "arrange payment",
+          "overdue"
+        ]
+      }
+    ],
+    "hits": {
+      "sales": [
+        "payment reminder",
+        "arrange payment",
+        "overdue"
+      ]
+    },
+    "draft": null
+  },
+  {
+    "id": "m16",
+    "received": "2026-12-11T12:48:00+05:30",
+    "subject": "Partnership",
+    "body": "Hi, we run an AI customer support platform used by 200+ brands. Would love 15 minutes to show you how we can cut your ticket volume by 60%.",
+    "refs": [],
+    "pile": 8,
+    "winning": "Vendors and sales",
+    "triggerWords": [
+      "partnership",
+      "platform",
+      "ticket volume"
+    ],
+    "matches": [
+      {
+        "pile": 8,
+        "words": [
+          "partnership",
+          "platform",
+          "ticket volume"
+        ]
+      }
+    ],
+    "hits": {
+      "sales": [
+        "partnership",
+        "platform",
+        "ticket volume"
+      ]
+    },
+    "draft": null
+  }
+]
