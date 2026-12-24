@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule playground · Kelvin</title><style>*{box-sizing:border-box}
+body{margin:0;background:#f5f6f1;color:#173338;font:16px/1.55 system-ui;overflow-wrap:anywhere}
+header{background:#103638;color:white;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:16px 6%}
+strong{font-size:23px}
+nav{margin-left:auto}
+a{color:inherit;text-underline-offset:5px;margin-left:12px}
+main{width:min(92%,880px);margin:44px auto 100px}
+h1{font:normal clamp(38px,7vw,62px) Georgia;letter-spacing:-2px;margin:0}
+h2{font-size:19px;margin:36px 0 10px}
+small,summary div{font:14px/1.8 monospace;color:#506569}
+small{margin-right:16px}
+h2 small,mark{padding:4px 10px;border-radius:20px;background:#d8ece1;color:#175047}
+#p1 h2{color:#aa3525}
+details,aside,form{padding:16px 20px;background:white;border-radius:10px;margin:8px 0;border:1px solid #dce1dc}
+#p1 details{border-left:5px solid #ca5037}
+aside{background:#e2eee8}
+summary,button{cursor:pointer}
+summary div{margin-left:20px}
+mark{font-size:14px;float:right}
+label{display:block;margin:10px 0}
+textarea,select,button{font:inherit;border:1px solid #849998;padding:9px;border-radius:6px}
+textarea,select{display:block;width:100%}
+textarea:read-only{background:#eee}
+button{color:white;background:#165950;padding:9px 18px}
+@media(max-width:600px){mark,summary small{display:block;float:none;width:fit-content}nav{margin:0}summary div{margin:0}}
+</style>
+<header><strong>❄ Kelvin</strong> Customer operations <nav><a href="index.html">Inbox</a> <a href="playground.html">Playground</a></nav></header>
+<main><h1>Rule playground</h1>
+<aside>Demo only. Don't paste real customer emails.</aside>
+<form autocomplete="off"><label>Your email<textarea rows="3">When will my technician arrive?</textarea></label>
+<label>Example ticket<select><option value="">No ticket</option><option>Scheduled today</option><option>Scheduled later</option></select></label>
+<aside id="result" aria-live="polite"></aside>
+<h2>Example queue</h2><ol></ol>
+<h2>Filter words</h2>Separate phrases with commas. Safety words are locked.
+<div id="fields"></div><button type="reset">Reset</button></form>
+<p>Ticket facts and dates are invented. Nothing is saved or sent.</p></main><script>const piles = ['', 'Safety', 'Visit due today', 'Serious complaint', 'Act before a visit',
+  'Needs a look', 'Visit status', 'Refunds, documents, installation', 'Vendors and sales']
+
+function mask(text) {
+  return text.replace(/\b(?:SR|KH)[ -]?\d+\b|\+?\d(?:[ ().-]*\d){9,}/gi,
+    value => /^(SR|KH)/i.test(value) ? value : '[masked]')
+}
+
+function classify({id, received, subject, body}, tickets, rules) {
+  subject = mask(subject)
+  body = mask(body)
+  const text = subject + ' ' + body
+  const refs = [...new Set(Array.from(text.matchAll(/\bSR[ -]?(\d+)\b/gi), m=>'SR-'+m[1]))]
+  const ticket = refs[0]
+  const record = tickets.get(ticket)
+  const day = received.slice(0,10)
+  const hits = {}
+  for (const [key, words] of Object.entries(rules)) {
+    const found = words.filter(word => {
+      const literal = word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+      return word && new RegExp('(?<!\\w)'+literal+'(?!\\w)','i').test(text)
+    })
+    if (found.length) hits[key] = found
+  }
+  const matches = []
+  function add(pile, words) {
+    if (words) matches.push({pile, words})
+  }
+  add(1,hits.safety)
+  for (const ref of refs) {
+    const t = tickets.get(ref)
+    if (t?.status === 'scheduled' && t.visit_date === day) add(2,[ref, day])
+  }
+  add(3,hits.complaint)
+  add(4,hits.action)
+  if (refs.length > 1) add(5,['Multiple tickets'])
+  const salesConflict = hits.sales && (ticket || /\bKH[ -]?\d+\b/i.test(text))
+  if (salesConflict) add(5,['Sales with reference', ...hits.sales])
+  if (hits.status && !hits.service) {
+    if (record && !['unassigned','awaiting_part'].includes(record.status) &&
+        !(record.status==='scheduled' && record.visit_date >= day && record.slot))
+      add(5,['Check ticket',record.status])
+    add(6,hits.status)
+  }
+  add(7,hits.service)
+  if (!salesConflict) add(8,hits.sales)
+  if (!matches.length) add(5,['No rule matched'])
+  const {pile,words} = matches[0]
+  return {id, received, subject, body, ticket, refs, pile, winning:piles[pile],
+    triggerWords:words, matches, hits, draft:null}
+}
+
+const dateLabel = day => new Date(day).toLocaleDateString('en-GB',
+  {day:'numeric', month:'long', timeZone:'UTC'})
+
+function draft(t, hindi, stamp) {
+  const hour = Number(stamp.slice(11,13))
+  const time = (hour%12 || 12)+stamp.slice(13,16)+(hour<12?' am':' pm')+', '+dateLabel(stamp.slice(0,10))
+  let body = hindi ? 'Namaste! '+time+' ke records ke hisaab se, ' : 'Hello! Our records as of '+time+' show that '
+  const followUp = t.status !== 'scheduled'
+  if (!followUp) {
+    const slot = dateLabel(t.visit_date)+', '+t.slot
+    body += hindi ? 'aapka visit '+slot+' ke liye scheduled hai.' : 'your visit is scheduled for '+slot+'.'
+  } else {
+    const part = t.status === 'awaiting_part'
+    body += hindi ? (part?'part ka intezaar hai.':'abhi technician assign nahi hua hai.')+' Visit ki date abhi confirm nahi hai.'
+      : (part?'a part is still pending.':'no technician has been assigned.')+' There is no confirmed visit date yet.'
+  }
+  return {body, followUp, checks:['Confirm the sender owns this ticket',"Check the ticket hasn't changed"]}
+}
+
+function sortInbox({inbox, open_tickets_export: snapshot}, rules) {
+  const tickets = new Map(snapshot.tickets.map(t=>[t.ticket,t]))
+  const rows = inbox.map(e=>classify(e,tickets,rules))
+  const chronological = (a,b)=>Date.parse(a.received)-Date.parse(b.received)||a.id.localeCompare(b.id)
+  rows.sort(chronological)
+  const blocked = new Set(rows.filter(r=>r.pile<=4).flatMap(r=>r.refs))
+  const first = new Map()
+  for (const r of rows) {
+    if (r.pile===2 && !first.has(r.ticket)) first.set(r.ticket,r)
+    if (r.pile!==6) continue
+    const t = tickets.get(r.ticket)
+    if (!t) r.reason='look up ticket'
+    else if (blocked.has(r.ticket)) r.reason='Higher priority email on this ticket'
+    else r.draft=draft(t,r.hits.hinglish,snapshot.exported_at)
+  }
+  function key(r) {
+    const day = tickets.get(r.ticket)?.visit_date
+    return day ? day+r.ticket : '~'
+  }
+  return rows.sort((a,b)=>a.pile-b.pile ||
+    (a.pile===2 && chronological(first.get(a.ticket),first.get(b.ticket))) ||
+    (a.pile===6 && (key(a)<key(b)?-1:key(a)>key(b)?1:0)) || chronological(a,b))
+}
+if (typeof module !== 'undefined') module.exports={sortInbox,piles,mask}
+
+const defaults={"safety":["burning","smoke","smoking","spark","sparks","sparking","shock","shocked","fire"],"complaint":["third visit","repeat repair","leaking again","consumer forum","legal","lawsuit","rude","cash","misconduct"],"action":["cancel","cancellation","reschedule","postpone"],"status":["status","any update","where is my technician","when will","when is","service date","confirm the date","is it confirmed","is scheduled","kab aayega","kab hoga","visit time","visit date"],"service":["refund","money back","documents","warranty","installation","install"],"sales":["payment reminder","arrange payment","overdue","partnership","platform","book a demo","sales","% off","ticket volume"],"hinglish":["kab","bhaiya","batao","mera"]};
+const form=document.querySelector('form')
+const fields=document.querySelector('#fields')
+for(const [key,words] of Object.entries(defaults)){
+  const label=document.createElement('label')
+  label.textContent=key
+  const input=document.createElement('textarea')
+  input.defaultValue=words.join(', ')
+  input.name=key
+  input.readOnly=key==='safety'
+  label.append(input)
+  fields.append(label)
+}
+function update(){
+  const rules={...defaults}
+  for(const field of fields.querySelectorAll('textarea:not([readonly])')){
+    rules[field.name]=field.value.split(',').map(s=>mask(s.trim())).filter(Boolean)
+  }
+  const choice=form.querySelector('select').selectedIndex
+  const day='2027-01-03'
+  const ticket='SR-'+(80000+choice)
+  const examples=['Smoke from oven','Please cancel','Refund required','Book a demo','Visit date?']
+  const inbox=[form.querySelector('textarea').value,...examples].map((subject,i)=>({
+    subject,id:'example'+i,body:!i && choice?ticket:'',received:day+'T10:0'+i+':00+05:30'
+  }))
+  const rows=sortInbox({inbox,open_tickets_export:{exported_at:day+'T07:00:00+05:30',
+    tickets:choice?[{ticket,status:'scheduled',visit_date:choice===1?day:'2027-01-07',slot:'09:00-11:00'}]:[]}},rules)
+  const index=rows.findIndex(r=>r.id===inbox[0].id)
+  const r=rows[index]
+  document.querySelector('#result').textContent='Position '+(index+1)+' of '+rows.length+' · Pile '+r.pile+' · '+r.winning+' · '+r.triggerWords.join(', ')
+  document.querySelector('ol').replaceChildren(...rows.map((row,i)=>{
+    const li=document.createElement('li')
+    li.textContent=(i===index?'Your email':row.subject)+' — '+row.winning
+    if(i===index) li.style.fontWeight='bold'
+    return li
+  }))
+}
+form.oninput=update
+form.onreset=()=>setTimeout(update,0)
+update()
+</script></html>

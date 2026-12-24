@@ -2,14 +2,14 @@
 
 ## Identity
 
-Project: <replace-with-project-name>
-Repository: <replace-with-owner/repository>
-Purpose: <replace-with-one-sentence-purpose>
+Project: Kelvin support inbox
+Repository: element-bendr/kelvin-support-inbox
+Purpose: Explain and prioritize invented support emails offline.
 
-Repository class: <production-system | client-code | research | documentation/archive | mixed>
-Risk tier: <low | medium | high>
-Runtime/dependency role: <standalone | feeds-other-systems | consumed-by-other-systems | both>
-CI policy: <required | optional | none>
+Repository class: client-code
+Risk tier: low
+Runtime/dependency role: standalone
+CI policy: optional
 
 ## Authority
 
@@ -20,13 +20,13 @@ Reusable ICM methodology and tooling are governed by `element-bendr/icm-repo-tem
 ## Architecture boundaries
 
 In scope:
-- <define>
+- Local review, draft preparation and testing
 
 Out of scope:
-- <define>
+- Sending replies or live customer integration
 
 External systems / dependencies:
-- <define or none>
+- Node.js 20+ and a browser
 
 ## Task routing
 
@@ -43,7 +43,7 @@ Bullets are recorded as graph constraints. A bullet that starts with a backticke
 - main / production baseline
 - secrets and credentials
 - frozen or certified assets unless explicitly reopened
-- <project-specific protected state>
+- Use invented inbox records only
 
 ## Entry path
 
@@ -56,14 +56,3 @@ Read `AGENTS.md`, then this file, then `HANDOFF.md`, then the active workflow co
 - production dependencies must be production-ready before adoption;
 - validation matches the actual change class and blast radius;
 - status requests do not trigger unnecessary rescans.
-
-## Template adoption
-
-Before substantive implementation begins:
-
-1. replace all `<replace-with-...>` and `<define>` placeholders in this file and `HANDOFF.md`;
-2. record repository class, risk tier, dependency role, CI policy, and protected state;
-3. record the template source commit/version;
-4. create the first project decision or managed workflow contract when substantial work is planned;
-5. run `python3 scripts/icm_sync.py` and commit `.icm/`; its `pre-commit` hook keeps the graph fresh after later edits;
-6. run `python3 scripts/bootstrap_check.py`.

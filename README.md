@@ -1,76 +1,82 @@
-# ICM Repo Template
+# Kelvin support inbox
 
-Canonical hardened ICM + Git repository foundation for new `element-bendr` repositories.
+[Filter test report](FILTERS.md) · [Rule dictionary](rules.json) · [Automated checks](sorter.test.js)
 
-## Separation of responsibility
+Run `node run.js` with Node.js 20 or later, then `node --test`. No installation, credentials or server required. Tests regenerate the output. On Node 22.23.5 all 5 tests passed, including 50 input shuffles.
 
-- `element-bendr/icm-repo-template`: reusable repository standard and tooling.
-- `element-bendr/ideas-others`: unassigned ideas, exploratory research, and incubating work.
-- dedicated project repositories: authoritative project implementation and project-specific decisions.
+## Why this exists
 
-## Default rule
+Kelvin’s three-person team handles about 1,800 emails per week. A morning export cannot confirm live technician location, refunds or sender identity. A reply also cannot cancel a visit. This prototype puts time-sensitive messages first and prepares only reviewable visit updates. It makes no network calls and requires no API key, database or framework.
 
-Every new repository should be created from this template unless an explicit exception is recorded.
+## Quick start
 
-After creation:
+Download the repository ZIP from GitHub and extract it, or clone the private repository with an authorized account.
 
-1. customize `CONTEXT.md` and `HANDOFF.md`, and rewrite this `README.md` for the project;
-2. record the inherited `VERSION` or template source commit;
-3. run `python3 scripts/icm_sync.py` and commit `.icm/`: it builds the ICM graph and installs a `pre-commit` hook that keeps it fresh from then on (`icm context` also syncs automatically);
-4. run `python3 scripts/bootstrap_check.py`;
-5. run `python3 scripts/workflow_check.py`;
-6. for substantial work, create and activate a managed workflow before implementation.
-
-CI is risk-based. The reusable child-repository CI workflow lives at `templates/icm/.github/workflows/context-integrity.yml`. The canonical template repository uses its own self-test workflow.
-
-Template releases deliberately exclude maintainer development workflows, completed certification histories, and maintainer-only architecture decisions from the tracked payload. Those records remain available through Git history and GitHub PRs/issues. New repositories start with `workflow/index.json` set to `primary: null`.
-
-After creation, replace the repository-specific README content as well as filling in `CONTEXT.md` and `HANDOFF.md`. Do not promote a child repository while bootstrap validation is still pending.
-
-## Repository structure
-
-Repositories follow the Interpretable Context Methodology layout from [RinDig/Interpretable-Context-Methodology](https://github.com/RinDig/Interpretable-Context-Methodology): `CLAUDE.md` (Layer 0), `CONTEXT.md` with a Task routing table (Layer 1), `stages/NN-name/CONTEXT.md` contracts with `references/` and `output/` (Layers 2–4), `shared/` and `skills/`. The graph in `.icm/` indexes that structure so `icm context --subject stage.pipeline-NN-name` returns a stage's minimal file set. Rules: `docs/icm-conventions.md`. One-off governed work still uses `workflow/`.
-
-## Canonical references
-
-- `VERSION` and `CHANGELOG.md` — released template contract and changes.
-- `BOOTSTRAP.md` — new-repository adoption contract.
-- `docs/hardened-operating-profile.md` — compact hardened acceptance checklist.
-- `docs/icm-git-workflow.md` — managed workflow model.
-- `docs/repository-governance.md` — canonical template governance.
-- `docs/versioning-and-migrations.md` — versioning and child-repository migration rules.
-- `PROVENANCE.md` — origin of the hardened standard.
-
-## Graph compiler
-
-Template 2.1 adds an optional graph-native machine layer **inside the existing ICM folder structure**. Git and repository files remain authoritative; no external graph database is required.
-
-Core commands:
-
-```bash
-python3 scripts/icm.py audit
-python3 scripts/icm.py audit --write
-python3 scripts/icm.py init
-python3 scripts/icm.py init --write
-python3 scripts/icm.py refresh
-python3 scripts/icm.py refresh --write
-python3 scripts/icm.py validate
-python3 scripts/icm.py status
-python3 scripts/icm.py handoff
-python3 scripts/icm.py context --subject <workflow|stage|task-id>
-python3 scripts/icm_sync.py            # init or refresh the graph, install the pre-commit hook
+```sh
+git clone https://github.com/element-bendr/kelvin-support-inbox.git
+cd kelvin-support-inbox
+node run.js
+node --test
 ```
 
-Adoption is deliberate. Existing repositories do not need to migrate merely because 2.1 exists. Apply it on an isolated branch when graph-backed validation, protected-state impact analysis, or bounded agent context materially helps the repository.
+Open the HTML files from the extracted folder. GitHub’s file view shows the source. Regeneration replaces the three outputs listed below. No build step is needed to view the committed copies.
 
-Adopt into (or upgrade) any existing Git repository from a template checkout:
+| Path | Purpose |
+|---|---|
+| [data/client-inbox.json](data/client-inbox.json) | Invented request, 24 messages and 13 tickets |
+| [rules.json](rules.json) | Editable phrases and language hints |
+| [sorter.js](sorter.js) | Shared classification, masking, ordering and draft logic |
+| [run.js](run.js) | Generates the pages and JSON |
+| [playground.js](playground.js), [style.css](style.css) | Browser controls and presentation |
+| [docs/index.html](docs/index.html) | Review queue, reasons and draft checks |
+| [docs/playground.html](docs/playground.html) | Isolated example queue with editable filters |
+| [docs/results.json](docs/results.json) | Ordered decisions, matches, reasons and nullable drafts |
 
-```bash
-python3 scripts/icm_adopt.py <repo-root>                      # dry run: create/update/conflict plan
-python3 scripts/icm_adopt.py <repo-root> --write              # copy the ICM runtime
-python3 scripts/icm_adopt.py <repo-root> --write --upgrade    # also replace older ICM runtime files
-```
+## Review workflow
 
-It copies `scripts/`, `schemas/`, `.icm/schema/` and `templates/icm/`, seeds `workflow/` only when missing, never overwrites a differing file without `--upgrade`, upgrades only tracked, clean, regular files (refusing ignored, skip-worktree, assume-unchanged, symlinked, or locally deleted/renamed runtime paths), reports a dirty source checkout in `source_dirty`, and blocks on a non-ICM `.icm/graph` store instead of reinterpreting it. Then run `audit`, `init`, `init --write`, `validate` inside the target. The graph models repository governance artifacts (`CONTEXT.md`, `HANDOFF.md`, `decisions/`, managed workflows); a repository without them initializes a valid single-project graph.
+Start with the burning smell in m11, the three same-day messages on SR-40112, the repeated leak in m03 and the conduct complaint in m20. A closed record does not resolve a new complaint. Check that the cancellation in m13 reaches dispatch.
 
-`icm context` is a graph-backed context projection. By default it first syncs the graph (`scripts/icm_sync.py`: initialize when missing, refresh when stale, never overwrite a hand-edited graph); pass `--no-sync` for a strictly read-only call. It returns compact node/edge/source references for one execution subject and excludes generated human projections from default model context. See `docs/icm-graph-compiler/CONTEXT.md`.
+Expand each message to inspect the winning rule, trigger words and any additional matches. Verify sender ownership outside this tool and refresh the ticket before using a draft. The checkboxes are temporary reminders. Follow up separately on unassigned visits and parts delays.
+
+## How matching works
+
+The sorter compares subject and body with case-insensitive literal phrases. The lowest matching pile number wins. Capitalization, greetings, punctuation emphasis and “urgent” alone confer no priority. Sales language with a ticket or order goes to review unless a higher priority applies. Unrecognized mail goes to pile 5.
+
+Ticket references accept spaces, hyphens or no separator. The full number must match. The received date in each message defines today. A past visit, closed ticket or unsupported status on a visit question requires review. Missing matches remain in visit status for lookup. A future scheduled ticket supplies its absolute date and slot. The export supplies the timestamp. Language hints select English or Hinglish templates.
+
+Receipt time and ID break ties. Same-day groups use the first receipt. Visit questions sort by date, ticket and receipt time, with undated questions last by receipt time.
+
+## Experiment safely
+
+Type only invented text in the playground, optionally choose a ticket, and inspect position, pile and trigger words. Edit comma-separated phrases to re-sort examples. Safety words are locked. Reset discards edits. To change the shared rules permanently, edit the JSON file and run both commands again.
+
+The renderer escapes email text and masks common phone and Aadhaar-style numbers while keeping ticket and order references readable. The source fixture retains its invented numbers. Never substitute real customer data or publish customer records.
+
+Open [the review page](docs/index.html) directly. Expand a message to see its evidence and any draft. Check ownership and the live ticket before using a draft. Nothing is sent or saved by the page. [The playground](docs/playground.html) uses separate invented examples. Both pages work offline. [Sorted JSON](docs/results.json) includes the recorded matches.
+
+## Proposed order
+
+The client still needs to approve this order.
+
+1. Safety comes first because a missed hazard matters more than a false alarm.
+2. Same-day visits have a short window for intervention. Groups follow their first message.
+3. Serious complaints need escalation.
+4. Cancellations and changes require action before a visit.
+5. Unclear or conflicting messages need a person before routine work.
+6. Visit questions can often use the snapshot. Earlier dates come first, then ticket and receipt time. Undated messages follow in receipt order.
+7. Refunds, documents and installation need separate processes. A refund status question counts as a refund.
+8. Vendors and sales can wait.
+
+## Scope and limits
+
+All sample data is invented. The 24 messages produced seven scheduled drafts and two follow-up drafts. Two further visit questions need exact ticket lookups. A higher-priority message in piles 1–4 suppresses all drafts on that ticket.
+
+The inbox is dated Friday 11 December 2026 despite the Thursday description. The open export includes closed tickets. Its 07:00 snapshot cannot establish current arrival times or sender identity. Confirm which Monday the client means.
+
+The rules in `rules.json` were shaped by 24 emails and will miss new phrasing. Literal matches can raise false alarms, especially figurative safety language. Mixed requests and language detection need human review. Number masking covers common formats only. Treat the source and derived files as private.
+
+Work stops at local review and experimentation. No live mailbox, stored approvals, model calls or dispatch. Compare with staff decisions on more anonymized mail before considering integration.
+
+## One thing I'd change
+
+## How I used AI
