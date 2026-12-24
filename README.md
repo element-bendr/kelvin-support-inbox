@@ -1,5 +1,7 @@
 # Kelvin support inbox
 
+[Try the demo](https://kelvin-support-inbox.random-planzz.workers.dev/) · [Open the playground](https://kelvin-support-inbox.random-planzz.workers.dev/playground)
+
 [Filter test report](FILTERS.md) · [Rule dictionary](rules.json) · [Automated checks](sorter.test.js)
 
 Run `node run.js` with Node.js 20 or later, then `node --test`. No installation, credentials or server required. Tests regenerate the output. On Node 22.23.5 all 5 tests passed, including 50 input shuffles.
@@ -77,6 +79,36 @@ The rules in `rules.json` were shaped by 24 emails and will miss new phrasing. L
 
 Work stops at local review and experimentation. No live mailbox, stored approvals, model calls or dispatch. Compare with staff decisions on more anonymized mail before considering integration.
 
+## Cloudflare demo
+
+The public demo has eight invented messages, one per priority, and a separate playground. Expand the visit status message to review a draft. In the playground, try “My heater is sparking” and then “Please reschedule my visit”. All sorting runs in the browser. Use invented text only.
+
+To rebuild and deploy from a signed-in Cloudflare environment with Wrangler available, run the following in a POSIX shell.
+
+```sh
+demo_dir=$(node run.js --demo) && npx wrangler deploy --assets "$demo_dir"
+```
+
+The demo build writes only two HTML files in a fresh temporary directory. Never deploy the repository or the local review folder. The 24-message acceptance report covers the offline dataset.
+
 ## One thing I'd change
 
+I would test the filter against a few weeks of anonymised historical emails before adding more rules.
+
+The current version gets all 24 examples right, but I designed the rules with those examples in front of me. That makes them a useful acceptance test, not a reliable measure of how well the filter handles unfamiliar emails.
+
+I'd run it alongside the support team and compare its decisions with theirs. I'd pay particular attention to missed safety issues, incorrectly prioritised complaints, and drafts that a reviewer considers misleading.
+
+Those disagreements would tell me what to improve first and whether introducing an AI model would actually help.
+
 ## How I used AI
+
+I used ChatGPT and Codex to analyse the requirements, discuss implementation choices, generate code, build the review dashboard and playground, write tests, and prepare documentation.
+
+I used AI to explore edge cases such as incomplete ticket numbers, conflicting priorities, sensitive information, and situations where a reply should be withheld.
+
+I also used it to run the automated tests and verify the browser interface.
+
+The application itself does not use AI. Classification is rule-based, replies are generated from templates, and all processing happens locally. This keeps the behaviour predictable, explainable, and easy to audit.
+
+The most important distinction for me was between using AI to help build the software and deciding whether the client's problem justified putting AI into the software.

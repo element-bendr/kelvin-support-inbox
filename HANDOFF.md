@@ -20,7 +20,7 @@ implementation
 Imported the existing offline project and documented the filter checks.
 
 ## Current state
-Local review only. See FILTERS.md for results.
+Local review plus a separate public eight-message demo. See FILTERS.md for results.
 
 ## Material changes
 Added runnable files and the invented fixture.
