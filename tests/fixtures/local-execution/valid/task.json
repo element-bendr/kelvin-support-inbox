@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_type": "task",
+  "task_id": "stage02-schema-contract",
+  "repository": "element-bendr/icm-repo-template",
+  "workflow_id": "local-execution-bridge",
+  "stage_id": "02-protocol-schemas",
+  "base_sha": "1111111111111111111111111111111111111111",
+  "trusted_ref": "refs/heads/plan/local-execution-bridge",
+  "origin": {"kind":"same_repository_control","ref":"refs/heads/plan/local-execution-bridge","actor":"coordinator","commit_sha":"2222222222222222222222222222222222222222"},
+  "executor_profile": "bounded-implementation",
+  "review_policy": "independent",
+  "scope": ["Freeze task, result, and review record contracts."],
+  "write_paths": ["schemas/**","tests/fixtures/local-execution/**","tests/test_local_execution_schemas.py"],
+  "protected_paths": ["AGENTS.md",".github/workflows/**"],
+  "protected_refs": ["refs/heads/main"],
+  "acceptance": ["Valid records pass and malformed or untrusted records fail closed."],
+  "validation": ["schema-contracts","unit-tests"],
+  "stop_conditions": ["Schema cannot express the frozen V1 trust fields."],
+  "claim": {"strategy":"atomic_git_ref","ref_prefix":"refs/heads/icm/claims/","allow_force_update":false,"stale_takeover":"coordinator_authorized_only"}
+}

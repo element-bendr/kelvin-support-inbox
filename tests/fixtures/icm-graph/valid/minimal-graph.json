@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "nodes": [
+    {"schema_version":1,"id":"project.icm-repo-template","type":"project","title":"ICM Repo Template","status":"active","origin":{"kind":"authored","path":"README.md"},"attributes":{}},
+    {"schema_version":1,"id":"workflow.graph-compiler","type":"workflow","title":"ICM Graph Compiler","status":"active","origin":{"kind":"authored","path":"workflow/active/icm-graph-compiler/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"task.define-schema","type":"task","title":"Define graph schema","status":"active","origin":{"kind":"authored","ref":"#10"},"attributes":{}},
+    {"schema_version":1,"id":"acceptance_criterion.schema-valid","type":"acceptance_criterion","title":"Schema and invariants are explicit","status":null,"origin":{"kind":"authored","ref":"#10"},"attributes":{}},
+    {"schema_version":1,"id":"evidence.schema-review","type":"evidence","title":"Schema review evidence","status":null,"origin":{"kind":"generated","path":".icm/schema/"},"attributes":{}}
+  ],
+  "edges": [
+    {"schema_version":1,"id":"edge.project-contains-workflow","type":"contains","from":"project.icm-repo-template","to":"workflow.graph-compiler","origin":{"kind":"authored","path":"workflow/active/icm-graph-compiler/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.workflow-contains-task","type":"contains","from":"workflow.graph-compiler","to":"task.define-schema","origin":{"kind":"derived","path":"workflow/active/icm-graph-compiler/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.task-requires-acceptance","type":"requires","from":"task.define-schema","to":"acceptance_criterion.schema-valid","origin":{"kind":"authored","ref":"#10"},"attributes":{}},
+    {"schema_version":1,"id":"edge.evidence-satisfies-acceptance","type":"satisfies","from":"evidence.schema-review","to":"acceptance_criterion.schema-valid","origin":{"kind":"generated","path":".icm/schema/"},"attributes":{}}
+  ]
+}

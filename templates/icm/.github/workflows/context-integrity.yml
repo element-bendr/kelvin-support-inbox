@@ -1,0 +1,85 @@
+name: ICM Context Integrity
+
+# Optional child-repository workflow. Copy this file to .github/workflows/
+# after project bootstrap when automated enforcement matches repository risk.
+# It may also be invoked as a reusable workflow through workflow_call.
+
+on:
+  workflow_call:
+  push:
+    paths:
+      - ".icm/**"
+      - "AGENTS.md"
+      - "BOOTSTRAP.md"
+      - "CONTEXT.md"
+      - "HANDOFF.md"
+      - "decisions/**"
+      - "docs/hardened-operating-profile.md"
+      - "docs/icm-git-workflow.md"
+      - "references/**"
+      - "workflow/**"
+      - "scripts/**"
+      - "schemas/**"
+      - "VERSION"
+      - "CHANGELOG.md"
+      - "README.md"
+      - "PROVENANCE.md"
+      - "templates/icm/**"
+      - "tests/**"
+      - ".github/workflows/context-integrity.yml"
+  pull_request:
+    paths:
+      - ".icm/**"
+      - "AGENTS.md"
+      - "BOOTSTRAP.md"
+      - "CONTEXT.md"
+      - "HANDOFF.md"
+      - "decisions/**"
+      - "docs/hardened-operating-profile.md"
+      - "docs/icm-git-workflow.md"
+      - "references/**"
+      - "workflow/**"
+      - "scripts/**"
+      - "schemas/**"
+      - "VERSION"
+      - "CHANGELOG.md"
+      - "README.md"
+      - "PROVENANCE.md"
+      - "templates/icm/**"
+      - "tests/**"
+      - ".github/workflows/context-integrity.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: icm-context-integrity-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python
+        run: python3 -m compileall -q scripts tests
+      - name: Bootstrap contract
+        run: python3 scripts/bootstrap_check.py
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Workflow structure
+        run: python3 scripts/workflow_check.py
+      - name: Active workflow status
+        run: python3 scripts/workflow_status.py --strict
+      - name: Graph compiler validation
+        env:
+          ICM_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          ICM_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 scripts/icm_ci.py

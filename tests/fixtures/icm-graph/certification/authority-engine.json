@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "nodes": [
+    {"schema_version":1,"id":"project.authority-engine","type":"project","title":"Authority Engine","status":"active","origin":{"kind":"observed","ref":"element-bendr/authority-engine@main"},"attributes":{}},
+    {"schema_version":1,"id":"system.authority-engine","type":"system","title":"Authority Engine standalone application","status":"design","origin":{"kind":"authored","path":"CONTEXT.md"},"attributes":{}},
+    {"schema_version":1,"id":"workflow.authority-bootstrap","type":"workflow","title":"Authority Engine production bootstrap","status":"active","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+
+    {"schema_version":1,"id":"stage.methodology-scope","type":"stage","title":"Methodology and scope","status":"active","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"stage.void-engine","type":"stage","title":"Void engine","status":"blocked","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"stage.research-evidence","type":"stage","title":"Research and evidence","status":"blocked","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"stage.authority-publishing","type":"stage","title":"Authority publishing","status":"blocked","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"stage.production-certification","type":"stage","title":"Production and commercial certification","status":"blocked","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+
+    {"schema_version":1,"id":"artifact.methodology-contract","type":"artifact","title":"Methodology contract","status":"planned","origin":{"kind":"authored","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{"path":"workflow/active/authority-engine-bootstrap/output/methodology-contract.md"}},
+    {"schema_version":1,"id":"artifact.system-boundary","type":"artifact","title":"System boundary","status":"planned","origin":{"kind":"authored","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{"path":"workflow/active/authority-engine-bootstrap/output/system-boundary.md"}},
+    {"schema_version":1,"id":"artifact.canonical-methodology","type":"artifact","title":"Canonical methodology reference","status":"present","origin":{"kind":"observed","path":"references/methodology/README.md"},"attributes":{"path":"references/methodology"}},
+
+    {"schema_version":1,"id":"constraint.evidence-before-publication","type":"constraint","title":"Evidence and publication invariant","status":"active","origin":{"kind":"authored","path":"AGENTS.md"},"attributes":{"sequence":"observe -> detect -> research -> verify -> decide -> publish"}},
+    {"schema_version":1,"id":"constraint.optional-upstream","type":"constraint","title":"Optional upstream systems cannot become baseline dependencies","status":"active","origin":{"kind":"authored","path":"AGENTS.md"},"attributes":{}},
+    {"schema_version":1,"id":"protected_resource.methodology","type":"protected_resource","title":"Canonical methodology provenance","status":"protected","origin":{"kind":"authored","path":"AGENTS.md"},"attributes":{"path":"references/methodology","match":"prefix","policy":"deny"}}
+  ],
+  "edges": [
+    {"schema_version":1,"id":"edge.project-system","type":"contains","from":"project.authority-engine","to":"system.authority-engine","origin":{"kind":"observed","path":"CONTEXT.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.project-workflow","type":"contains","from":"project.authority-engine","to":"workflow.authority-bootstrap","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.workflow-stage1","type":"contains","from":"workflow.authority-bootstrap","to":"stage.methodology-scope","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.workflow-stage2","type":"contains","from":"workflow.authority-bootstrap","to":"stage.void-engine","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.workflow-stage3","type":"contains","from":"workflow.authority-bootstrap","to":"stage.research-evidence","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.workflow-stage4","type":"contains","from":"workflow.authority-bootstrap","to":"stage.authority-publishing","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.workflow-stage5","type":"contains","from":"workflow.authority-bootstrap","to":"stage.production-certification","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+
+    {"schema_version":1,"id":"edge.stage2-dep-stage1","type":"depends_on","from":"stage.void-engine","to":"stage.methodology-scope","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.stage3-dep-stage2","type":"depends_on","from":"stage.research-evidence","to":"stage.void-engine","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.stage4-dep-stage3","type":"depends_on","from":"stage.authority-publishing","to":"stage.research-evidence","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.stage5-dep-stage4","type":"depends_on","from":"stage.production-certification","to":"stage.authority-publishing","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+
+    {"schema_version":1,"id":"edge.stage1-produces-method","type":"produces","from":"stage.methodology-scope","to":"artifact.methodology-contract","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.stage1-produces-boundary","type":"produces","from":"stage.methodology-scope","to":"artifact.system-boundary","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.stage1-requires-methodology","type":"requires","from":"stage.methodology-scope","to":"artifact.canonical-methodology","origin":{"kind":"observed","path":"workflow/active/authority-engine-bootstrap/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.constraint-protects-methodology","type":"protects","from":"constraint.evidence-before-publication","to":"protected_resource.methodology","origin":{"kind":"authored","path":"AGENTS.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.project-constraint-evidence","type":"contains","from":"project.authority-engine","to":"constraint.evidence-before-publication","origin":{"kind":"authored","path":"AGENTS.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.project-constraint-upstream","type":"contains","from":"project.authority-engine","to":"constraint.optional-upstream","origin":{"kind":"authored","path":"AGENTS.md"},"attributes":{}}
+  ]
+}

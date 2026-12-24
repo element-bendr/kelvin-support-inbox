@@ -1,0 +1,44 @@
+name: Canonical ICM Template Self-Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: template-self-test-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  self-test:
+    if: github.repository == 'element-bendr/icm-repo-template'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python
+        run: python3 -m compileall -q scripts tests
+      - name: Canonical template bootstrap structure
+        run: python3 scripts/bootstrap_check.py --template
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Workflow structure
+        run: python3 scripts/workflow_check.py
+      - name: Workflow status and staleness
+        run: python3 scripts/workflow_status.py --strict
+      - name: Graph compiler validation
+        env:
+          ICM_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          ICM_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 scripts/icm_ci.py

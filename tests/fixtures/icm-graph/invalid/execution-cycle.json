@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "nodes": [
+    {"schema_version":1,"id":"task.a","type":"task","title":"A","origin":{"kind":"authored","ref":"fixture"},"attributes":{}},
+    {"schema_version":1,"id":"task.b","type":"task","title":"B","origin":{"kind":"authored","ref":"fixture"},"attributes":{}}
+  ],
+  "edges": [
+    {"schema_version":1,"id":"edge.a-depends-b","type":"depends_on","from":"task.a","to":"task.b","origin":{"kind":"authored","ref":"fixture"},"attributes":{}},
+    {"schema_version":1,"id":"edge.b-depends-a","type":"depends_on","from":"task.b","to":"task.a","origin":{"kind":"authored","ref":"fixture"},"attributes":{}}
+  ]
+}

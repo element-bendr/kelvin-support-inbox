@@ -1,0 +1,6 @@
+{
+  "schema_version":1,"record_type":"task","task_id":"stage02-schema-contract","repository":"element-bendr/icm-repo-template","workflow_id":"local-execution-bridge","stage_id":"02-protocol-schemas","base_sha":"1111111111111111111111111111111111111111","trusted_ref":"refs/heads/plan/local-execution-bridge",
+  "origin":{"kind":"same_repository_control","ref":"refs/heads/plan/local-execution-bridge","actor":"coordinator","commit_sha":"2222222222222222222222222222222222222222"},
+  "executor_profile":"bounded-implementation","review_policy":"independent","scope":["Attempt force claim."],"write_paths":["schemas/**"],"protected_paths":[],"protected_refs":["refs/heads/main"],"acceptance":["Must fail."],"validation":["unit-tests"],"stop_conditions":["Claim mutation forbidden."],
+  "claim":{"strategy":"atomic_git_ref","ref_prefix":"refs/heads/icm/claims/","allow_force_update":true,"stale_takeover":"coordinator_authorized_only"}
+}

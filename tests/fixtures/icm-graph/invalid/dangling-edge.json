@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "nodes": [
+    {"schema_version":1,"id":"task.a","type":"task","title":"A","origin":{"kind":"authored","ref":"fixture"},"attributes":{}}
+  ],
+  "edges": [
+    {"schema_version":1,"id":"edge.a-depends-missing","type":"depends_on","from":"task.a","to":"task.missing","origin":{"kind":"authored","ref":"fixture"},"attributes":{}}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "nodes": [
+    {"schema_version":1,"id":"actor.owner","type":"actor","title":"Owner","origin":{"kind":"authored","ref":"fixture"},"attributes":{}},
+    {"schema_version":1,"id":"artifact.file","type":"artifact","title":"File","origin":{"kind":"authored","ref":"fixture"},"attributes":{}}
+  ],
+  "edges": [
+    {"schema_version":1,"id":"edge.owner-modifies-file","type":"modifies","from":"actor.owner","to":"artifact.file","origin":{"kind":"authored","ref":"fixture"},"attributes":{}}
+  ]
+}

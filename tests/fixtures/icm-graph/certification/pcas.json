@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "nodes": [
+    {"schema_version":1,"id":"project.pcas","type":"project","title":"Personal Career Acquisition System","status":"active","origin":{"kind":"observed","ref":"element-bendr/Personal-Career-Acquisition-System@main"},"attributes":{}},
+    {"schema_version":1,"id":"system.pcas-runtime","type":"system","title":"PCAS deterministic production runtime","status":"production","origin":{"kind":"observed","path":"docs/ARCHITECTURE.md"},"attributes":{}},
+    {"schema_version":1,"id":"workflow.pcas-phase-lineage","type":"workflow","title":"PCAS phase lineage","status":"active","origin":{"kind":"derived","path":"README.md"},"attributes":{}},
+
+    {"schema_version":1,"id":"stage.p0-foundation","type":"stage","title":"P0 Foundation","status":"certified","origin":{"kind":"observed","path":"README.md"},"attributes":{}},
+    {"schema_version":1,"id":"stage.p1-discovery","type":"stage","title":"P1 Intake and Discovery","status":"certified","origin":{"kind":"observed","path":"README.md"},"attributes":{}},
+    {"schema_version":1,"id":"stage.p2-evaluation","type":"stage","title":"P2 Eligibility Evidence and Evaluation","status":"certified","origin":{"kind":"observed","path":"README.md"},"attributes":{}},
+    {"schema_version":1,"id":"stage.p3-application","type":"stage","title":"P3 Grounded Application Packet and Gmail Draft","status":"blocked","origin":{"kind":"observed","path":"plans/P3.yaml"},"attributes":{"plan_status":"awaiting_predecessor"}},
+
+    {"schema_version":1,"id":"task.p3-00","type":"task","title":"Verify integration security compliance and memory assumptions","status":"blocked","origin":{"kind":"observed","path":"plans/P3.yaml"},"attributes":{"source_state":"pending","blocker":"predecessor_not_promoted"}},
+
+    {"schema_version":1,"id":"decision.deterministic-bounded-agents","type":"decision","title":"Deterministic workflows with bounded agents","status":"accepted","origin":{"kind":"authored","path":"docs/decisions/0002-deterministic-workflows-bounded-agents.md"},"attributes":{}},
+    {"schema_version":1,"id":"decision.human-gate","type":"decision","title":"Human gate for consequential actions","status":"accepted","origin":{"kind":"authored","path":"docs/decisions/0003-human-gate-for-consequential-actions.md"},"attributes":{}},
+    {"schema_version":1,"id":"decision.authoritative-state","type":"decision","title":"Authoritative state and derived agent memory","status":"accepted","origin":{"kind":"authored","path":"docs/decisions/0009-authoritative-state-derived-agent-memory.md"},"attributes":{}},
+
+    {"schema_version":1,"id":"constraint.deterministic-authority","type":"constraint","title":"Models cannot own policy state authorization or side effects","status":"active","origin":{"kind":"authored","path":"docs/decisions/0002-deterministic-workflows-bounded-agents.md"},"attributes":{}},
+    {"schema_version":1,"id":"constraint.human-approval","type":"constraint","title":"Consequential outbound actions require human approval","status":"active","origin":{"kind":"authored","path":"docs/decisions/0003-human-gate-for-consequential-actions.md"},"attributes":{}},
+    {"schema_version":1,"id":"constraint.canonical-state","type":"constraint","title":"Derived memory cannot become canonical authority","status":"active","origin":{"kind":"authored","path":"docs/decisions/0009-authoritative-state-derived-agent-memory.md"},"attributes":{}},
+
+    {"schema_version":1,"id":"actor.human-operator","type":"actor","title":"Human operator","status":"required","origin":{"kind":"authored","path":"docs/decisions/0003-human-gate-for-consequential-actions.md"},"attributes":{}},
+
+    {"schema_version":1,"id":"acceptance_criterion.p2-pass","type":"acceptance_criterion","title":"P2 phase exits only with evidence-backed promotion proof","status":"satisfied","origin":{"kind":"authored","path":"docs/EXECUTION_EVIDENCE.md"},"attributes":{}},
+    {"schema_version":1,"id":"evidence.p2-phase-report","type":"evidence","title":"P2 phase promotion report","status":"verified","origin":{"kind":"authored","path":"evidence/P2/phase-report.md"},"attributes":{"path":"evidence/P2/phase-report.md"}},
+
+    {"schema_version":1,"id":"protected_resource.migrations","type":"protected_resource","title":"Production migration surface","status":"protected","origin":{"kind":"authored","path":"AGENTS.md"},"attributes":{"path":"migrations","match":"prefix","policy":"approval-required"}},
+    {"schema_version":1,"id":"protected_resource.security-policy","type":"protected_resource","title":"Security and compliance policy","status":"protected","origin":{"kind":"authored","path":"AGENTS.md"},"attributes":{"path":"docs/SECURITY_DESIGN.md","match":"exact","policy":"approval-required"}},
+
+    {"schema_version":1,"id":"unresolved.p3-entry-state","type":"unresolved","title":"P3 entry state conflicts across current repository canon","status":"blocking","origin":{"kind":"observed","note":"README says P0-P2 promoted and P3 in progress; plans/P3.yaml says awaiting_predecessor with predecessor_not_promoted"},"attributes":{"sources":["README.md","plans/P3.yaml"]}}
+  ],
+  "edges": [
+    {"schema_version":1,"id":"edge.project-system","type":"contains","from":"project.pcas","to":"system.pcas-runtime","origin":{"kind":"observed","path":"docs/ARCHITECTURE.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.project-workflow","type":"contains","from":"project.pcas","to":"workflow.pcas-phase-lineage","origin":{"kind":"derived","path":"README.md"},"attributes":{}},
+
+    {"schema_version":1,"id":"edge.workflow-p0","type":"contains","from":"workflow.pcas-phase-lineage","to":"stage.p0-foundation","origin":{"kind":"derived","path":"README.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.workflow-p1","type":"contains","from":"workflow.pcas-phase-lineage","to":"stage.p1-discovery","origin":{"kind":"derived","path":"README.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.workflow-p2","type":"contains","from":"workflow.pcas-phase-lineage","to":"stage.p2-evaluation","origin":{"kind":"derived","path":"README.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.workflow-p3","type":"contains","from":"workflow.pcas-phase-lineage","to":"stage.p3-application","origin":{"kind":"derived","path":"plans/P3.yaml"},"attributes":{}},
+    {"schema_version":1,"id":"edge.p3-task","type":"contains","from":"stage.p3-application","to":"task.p3-00","origin":{"kind":"observed","path":"plans/P3.yaml"},"attributes":{}},
+
+    {"schema_version":1,"id":"edge.p1-dep-p0","type":"depends_on","from":"stage.p1-discovery","to":"stage.p0-foundation","origin":{"kind":"derived","path":"README.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.p2-dep-p1","type":"depends_on","from":"stage.p2-evaluation","to":"stage.p1-discovery","origin":{"kind":"derived","path":"README.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.p3-dep-p2","type":"depends_on","from":"stage.p3-application","to":"stage.p2-evaluation","origin":{"kind":"observed","path":"plans/P3.yaml"},"attributes":{}},
+
+    {"schema_version":1,"id":"edge.project-decision-deterministic","type":"contains","from":"project.pcas","to":"decision.deterministic-bounded-agents","origin":{"kind":"authored","path":"docs/decisions/0002-deterministic-workflows-bounded-agents.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.project-decision-human","type":"contains","from":"project.pcas","to":"decision.human-gate","origin":{"kind":"authored","path":"docs/decisions/0003-human-gate-for-consequential-actions.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.project-decision-state","type":"contains","from":"project.pcas","to":"decision.authoritative-state","origin":{"kind":"authored","path":"docs/decisions/0009-authoritative-state-derived-agent-memory.md"},"attributes":{}},
+
+    {"schema_version":1,"id":"edge.p3-requires-human","type":"requires","from":"stage.p3-application","to":"constraint.human-approval","origin":{"kind":"authored","path":"docs/phases/P3-application-packet.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.p3-requires-authority","type":"requires","from":"stage.p3-application","to":"constraint.deterministic-authority","origin":{"kind":"authored","path":"docs/phases/P3-application-packet.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.p3-requires-canonical-state","type":"requires","from":"stage.p3-application","to":"constraint.canonical-state","origin":{"kind":"authored","path":"docs/phases/P3-application-packet.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.p3-owned-human","type":"owned_by","from":"stage.p3-application","to":"actor.human-operator","origin":{"kind":"authored","path":"docs/decisions/0003-human-gate-for-consequential-actions.md"},"attributes":{}},
+
+    {"schema_version":1,"id":"edge.p2-requires-pass","type":"requires","from":"stage.p2-evaluation","to":"acceptance_criterion.p2-pass","origin":{"kind":"authored","path":"plans/P2.yaml"},"attributes":{}},
+    {"schema_version":1,"id":"edge.p2-evidence-satisfies","type":"satisfies","from":"evidence.p2-phase-report","to":"acceptance_criterion.p2-pass","origin":{"kind":"authored","path":"evidence/P2/phase-report.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.p2-produces-evidence","type":"produces","from":"stage.p2-evaluation","to":"evidence.p2-phase-report","origin":{"kind":"authored","path":"evidence/P2/phase-report.md"},"attributes":{}},
+
+    {"schema_version":1,"id":"edge.project-protected-migrations","type":"contains","from":"project.pcas","to":"protected_resource.migrations","origin":{"kind":"authored","path":"AGENTS.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.project-protected-security","type":"contains","from":"project.pcas","to":"protected_resource.security-policy","origin":{"kind":"authored","path":"AGENTS.md"},"attributes":{}},
+
+    {"schema_version":1,"id":"edge.project-unresolved-p3","type":"contains","from":"project.pcas","to":"unresolved.p3-entry-state","origin":{"kind":"derived","ref":"README.md + plans/P3.yaml"},"attributes":{}},
+    {"schema_version":1,"id":"edge.unresolved-blocks-p3","type":"blocks","from":"unresolved.p3-entry-state","to":"stage.p3-application","origin":{"kind":"derived","ref":"README.md + plans/P3.yaml"},"attributes":{}},
+    {"schema_version":1,"id":"edge.unresolved-blocks-p3-task","type":"blocks","from":"unresolved.p3-entry-state","to":"task.p3-00","origin":{"kind":"derived","ref":"README.md + plans/P3.yaml"},"attributes":{}}
+  ]
+}

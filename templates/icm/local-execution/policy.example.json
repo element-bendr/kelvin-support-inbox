@@ -1,0 +1,29 @@
+{
+  "repository": "owner/repository",
+  "trusted_control_refs": [
+    "refs/heads/icm/control"
+  ],
+  "executor_commands": {
+    "bounded-implementation": [
+      "executor-cli",
+      "--task-file",
+      "{task_file}"
+    ]
+  },
+  "validation_commands": {
+    "unit-tests": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ]
+  },
+  "worktree_root": ".icm-local/worktrees",
+  "state_root": ".icm-local/state",
+  "command_timeout_seconds": 900,
+  "environment_allowlist": [],
+  "candidate_remote": "origin"
+}

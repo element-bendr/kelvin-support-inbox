@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "nodes": [
+    {"schema_version":1,"id":"project.kpdc","type":"project","title":"KPDC++","status":"active","origin":{"kind":"observed","ref":"element-bendr/trifecta-kpdc@feat/school-prarthana-icmp-rebuild"},"attributes":{}},
+    {"schema_version":1,"id":"system.school","type":"system","title":"School site","status":"active","origin":{"kind":"observed","path":"apps/school"},"attributes":{}},
+    {"schema_version":1,"id":"system.college","type":"system","title":"College site","status":"production","origin":{"kind":"observed","path":"apps/college"},"attributes":{}},
+    {"schema_version":1,"id":"system.law-college","type":"system","title":"Law college site","status":"production","origin":{"kind":"observed","path":"apps/law-college"},"attributes":{}},
+    {"schema_version":1,"id":"system.admin","type":"system","title":"Admin application","status":"production","origin":{"kind":"observed","path":"apps/admin"},"attributes":{}},
+
+    {"schema_version":1,"id":"workflow.school-rebuild","type":"workflow","title":"Prarthana school-site source-faithful rebuild","status":"active","origin":{"kind":"observed","path":"workflow/active/school-prarthana-rebuild/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"stage.school-source","type":"stage","title":"Source inventory and canon","status":"certified","origin":{"kind":"observed","path":"workflow/active/school-prarthana-rebuild/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"stage.school-clone","type":"stage","title":"Structure and static clone","status":"active","origin":{"kind":"observed","path":"workflow/active/school-prarthana-rebuild/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"task.school-page","type":"task","title":"Implement school page changes","status":"active","origin":{"kind":"derived","path":"apps/school"},"attributes":{}},
+
+    {"schema_version":1,"id":"artifact.school-app","type":"artifact","title":"apps/school","status":"present","origin":{"kind":"observed","path":"apps/school"},"attributes":{"path":"apps/school"}},
+    {"schema_version":1,"id":"artifact.school-content","type":"artifact","title":"School-specific shared content","status":"present","origin":{"kind":"observed","path":"packages/content/src/mock/school.ts"},"attributes":{"path":"packages/content/src/mock/school.ts"}},
+
+    {"schema_version":1,"id":"constraint.school-isolation","type":"constraint","title":"School rebuild must not modify protected sibling applications","status":"active","origin":{"kind":"authored","path":"AGENTS.md"},"attributes":{}},
+    {"schema_version":1,"id":"constraint.shared-compatibility","type":"constraint","title":"Shared package changes require compatibility proof","status":"active","origin":{"kind":"authored","path":"workflow/active/school-prarthana-rebuild/CONTEXT.md"},"attributes":{}},
+
+    {"schema_version":1,"id":"protected_resource.college","type":"protected_resource","title":"College production app","status":"protected","origin":{"kind":"authored","path":"AGENTS.md"},"attributes":{"path":"apps/college","match":"prefix","policy":"deny"}},
+    {"schema_version":1,"id":"protected_resource.law-college","type":"protected_resource","title":"Law college production app","status":"protected","origin":{"kind":"authored","path":"AGENTS.md"},"attributes":{"path":"apps/law-college","match":"prefix","policy":"deny"}},
+    {"schema_version":1,"id":"protected_resource.admin","type":"protected_resource","title":"Admin production app","status":"protected","origin":{"kind":"authored","path":"AGENTS.md"},"attributes":{"path":"apps/admin","match":"prefix","policy":"deny"}},
+    {"schema_version":1,"id":"protected_resource.shared-packages","type":"protected_resource","title":"Shared packages","status":"protected","origin":{"kind":"authored","path":"workflow/active/school-prarthana-rebuild/CONTEXT.md"},"attributes":{"path":"packages","match":"prefix","policy":"approval-required"}}
+  ],
+  "edges": [
+    {"schema_version":1,"id":"edge.project-school","type":"contains","from":"project.kpdc","to":"system.school","origin":{"kind":"observed","path":"README.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.project-college","type":"contains","from":"project.kpdc","to":"system.college","origin":{"kind":"observed","path":"README.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.project-law","type":"contains","from":"project.kpdc","to":"system.law-college","origin":{"kind":"observed","path":"README.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.project-admin","type":"contains","from":"project.kpdc","to":"system.admin","origin":{"kind":"observed","path":"README.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.project-workflow","type":"contains","from":"project.kpdc","to":"workflow.school-rebuild","origin":{"kind":"observed","path":"workflow/index.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.workflow-source","type":"contains","from":"workflow.school-rebuild","to":"stage.school-source","origin":{"kind":"observed","path":"workflow/active/school-prarthana-rebuild/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.workflow-clone","type":"contains","from":"workflow.school-rebuild","to":"stage.school-clone","origin":{"kind":"observed","path":"workflow/active/school-prarthana-rebuild/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.clone-task","type":"contains","from":"stage.school-clone","to":"task.school-page","origin":{"kind":"derived","path":"workflow/active/school-prarthana-rebuild/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.clone-dep-source","type":"depends_on","from":"stage.school-clone","to":"stage.school-source","origin":{"kind":"observed","path":"workflow/active/school-prarthana-rebuild/state.json"},"attributes":{}},
+    {"schema_version":1,"id":"edge.task-modifies-school","type":"modifies","from":"task.school-page","to":"artifact.school-app","origin":{"kind":"authored","path":"workflow/active/school-prarthana-rebuild/CONTEXT.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.task-modifies-school-content","type":"modifies","from":"task.school-page","to":"artifact.school-content","origin":{"kind":"authored","path":"workflow/active/school-prarthana-rebuild/CONTEXT.md"},"attributes":{}},
+
+    {"schema_version":1,"id":"edge.constraint-protects-college","type":"protects","from":"constraint.school-isolation","to":"protected_resource.college","origin":{"kind":"authored","path":"AGENTS.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.constraint-protects-law","type":"protects","from":"constraint.school-isolation","to":"protected_resource.law-college","origin":{"kind":"authored","path":"AGENTS.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.constraint-protects-admin","type":"protects","from":"constraint.school-isolation","to":"protected_resource.admin","origin":{"kind":"authored","path":"AGENTS.md"},"attributes":{}},
+    {"schema_version":1,"id":"edge.constraint-protects-packages","type":"protects","from":"constraint.shared-compatibility","to":"protected_resource.shared-packages","origin":{"kind":"authored","path":"workflow/active/school-prarthana-rebuild/CONTEXT.md"},"attributes":{}}
+  ]
+}

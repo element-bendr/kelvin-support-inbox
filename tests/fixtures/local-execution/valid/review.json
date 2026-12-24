@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_type": "review",
+  "task_id": "stage02-schema-contract",
+  "repository": "element-bendr/icm-repo-template",
+  "workflow_id": "local-execution-bridge",
+  "stage_id": "02-protocol-schemas",
+  "base_sha": "1111111111111111111111111111111111111111",
+  "candidate_sha": "3333333333333333333333333333333333333333",
+  "executor_identity": "runner/local-01:executor/luna",
+  "reviewer_profile": "independent-review",
+  "reviewer_identity": "runner/local-01:reviewer/terra",
+  "independent": true,
+  "verdict": "pass",
+  "findings": [],
+  "required_fixes": [],
+  "validation_summary": "Task/result linkage and protected-state evidence are consistent."
+}

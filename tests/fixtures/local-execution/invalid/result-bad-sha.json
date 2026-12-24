@@ -1,0 +1,4 @@
+{
+  "schema_version":1,"record_type":"result","task_id":"stage02-schema-contract","repository":"element-bendr/icm-repo-template","workflow_id":"local-execution-bridge","stage_id":"02-protocol-schemas","base_sha":"stale","candidate_sha":null,"claim_ref":"refs/heads/icm/claims/stage02-schema-contract","executor_identity":"runner/local-01:executor/luna",
+  "execution":{"branch":"work/local-execution-stage02","worktree_id":"stage02-schema-contract"},"status":"error","changed_paths":[],"validation":[{"id":"schema-contracts","status":"fail","summary":"Bad base SHA."}],"protected_state":"unknown","blockers":["Base SHA cannot be trusted."],"next_action":"escalate"
+}

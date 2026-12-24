@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "task_id": "stage02-schema-contract",
+  "repository": "element-bendr/icm-repo-template",
+  "workflow_id": "local-execution-bridge",
+  "stage_id": "02-protocol-schemas",
+  "base_sha": "1111111111111111111111111111111111111111",
+  "candidate_sha": "3333333333333333333333333333333333333333",
+  "claim_ref": "refs/heads/icm/claims/stage02-schema-contract",
+  "executor_identity": "runner/local-01:executor/luna",
+  "execution": {
+    "branch": "work/local-execution-stage02",
+    "worktree_id": "stage02-schema-contract"
+  },
+  "status": "pass",
+  "changed_paths": [
+    "schemas/icm-task.schema.json"
+  ],
+  "validation": [
+    {
+      "id": "schema-contracts",
+      "status": "pass",
+      "summary": "Schema fixtures validated.",
+      "evidence_ref": "tests/test_local_execution_schemas.py"
+    }
+  ],
+  "protected_state": "unchanged",
+  "blockers": [],
+  "next_action": "await_review",
+  "candidate_ref": "refs/heads/icm/candidates/stage02-schema-contract"
+}
